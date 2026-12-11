@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reelytics — Short-video analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <span>reelytics</span>
+    </div>
+
+    <nav class="nav" aria-label="Main navigation">
+      <button class="nav-item active" data-view="overview">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+        <span>Overview</span>
+      </button>
+      <button class="nav-item" data-view="analytics">
+        <svg viewBox="0 0 24 24"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg>
+        <span>Analytics</span>
+      </button>
+      <button class="nav-item" data-view="activity">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span>Activity</span>
+      </button>
+      <button class="nav-item" data-view="settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2H9.8V20a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L5 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3.8 14h-.2V9.8h.2a1.7 1.7 0 0 0 1.6-1A1.7 1.7 0 0 0 5.1 7l-.1-.1L6.8 5l.1.1A1.7 1.7 0 0 0 8.8 5a1.7 1.7 0 0 0 1-1.6v-.2H15v.2A1.7 1.7 0 0 0 16 5a1.7 1.7 0 0 0 1.9.1l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2V14H21a1.7 1.7 0 0 0-1.6 1Z"/></svg>
+        <span>Settings</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <button class="nav-item" id="themeButton">
+        <svg viewBox="0 0 24 24"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg>
+        <span>Appearance</span>
+      </button>
+      <div class="profile">
+        <div class="avatar">JD</div>
+        <div class="profile-copy"><strong>Jamie Doe</strong><span>Personal account</span></div>
+        <button class="profile-menu" aria-label="Account menu">•••</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow" id="dateLabel">MONDAY, DECEMBER 11</p>
+        <h1 id="pageTitle">Good morning, Jamie</h1>
+      </div>
+      <div class="header-actions">
+        <button class="icon-button" aria-label="Notifications">
+          <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z"/><path d="M10 21h4"/></svg>
+          <span class="notification-dot"></span>
+        </button>
+        <button class="track-button" id="trackButton">
+          <span class="track-dot"></span>
+          <span>Tracking active</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="summary-grid" aria-label="Summary">
+      <article class="metric-card primary-card">
+        <div class="metric-head">
+          <div>
+            <p>Videos watched today</p>
+            <h2 id="totalCount">126</h2>
+          </div>
+          <div class="trend positive">
+            <svg viewBox="0 0 16 16"><path d="M3 11l4-4 3 3 3-5"/><path d="M10 5h3v3"/></svg>
+            <span id="trendValue">12%</span>
+          </div>
+        </div>
+        <div class="mini-chart" aria-label="Today activity chart">
+          <svg viewBox="0 0 580 130" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#7c5cff" stop-opacity=".25"/>
+                <stop offset="100%" stop-color="#7c5cff" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path class="area" d="M0 106 C35 101,45 92,75 94 C105 96,110 70,145 76 C178 82,192 56,220 62 C250 68,260 43,292 52 C322 61,334 31,365 38 C397 45,405 24,440 32 C470 39,493 18,520 24 C545 29,558 12,580 17 L580 130 L0 130Z"/>
+            <path class="line" d="M0 106 C35 101,45 92,75 94 C105 96,110 70,145 76 C178 82,192 56,220 62 C250 68,260 43,292 52 C322 61,334 31,365 38 C397 45,405 24,440 32 C470 39,493 18,520 24 C545 29,558 12,580 17"/>
+            <circle cx="580" cy="17" r="5"/>
+          </svg>
+          <div class="chart-labels"><span>12am</span><span>6am</span><span>12pm</span><span>6pm</span><span>Now</span></div>
+        </div>
+      </article>
+
+      <article class="metric-card time-card">
+        <div class="metric-head">
+          <div>
+            <p>Time spent</p>
+            <h2 id="timeSpent">3h 42m</h2>
+          </div>
+          <div class="trend negative">
+            <svg viewBox="0 0 16 16"><path d="M3 5l4 4 3-3 3 5"/><path d="M10 11h3V8"/></svg>
+            <span>8%</span>
+          </div>
+        </div>
+        <div class="goal">
+          <div class="goal-copy"><span>Daily goal</span><strong id="goalText">74% of 5h</strong></div>
+          <div class="progress"><span id="goalBar"></span></div>
+        </div>
+      </article>
+
+      <article class="metric-card streak-card">
+        <div class="metric-head">
+          <div>
+            <p>Mindful streak</p>
+            <h2><span id="streakCount">8</span> <small>days</small></h2>
+          </div>
+          <div class="flame">✦</div>
+        </div>
+        <div class="week">
+          <div><span>M</span><i class="done"></i></div>
+          <div><span>T</span><i class="done"></i></div>
+          <div><span>W</span><i class="done"></i></div>
+          <div><span>T</span><i class="done"></i></div>
+          <div><span>F</span><i class="done"></i></div>
+          <div><span>S</span><i class="done"></i></div>
+          <div><span>S</span><i class="current"></i></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel breakdown-panel">
+        <div class="panel-header">
+          <div><h3>Platform breakdown</h3><p>Videos watched today</p></div>
+          <button class="period-button" id="periodButton">Today <svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></button>
+        </div>
+        <div class="platform-list">
+          <div class="platform-row">
+            <div class="platform-info">
+              <div class="platform-icon tiktok"><svg viewBox="0 0 24 24"><path d="M14 3v12.2a4.2 4.2 0 1 1-3-4V8.1a7.2 7.2 0 1 0 6 7.1V8.5c1.4 1 3 1.5 4.5 1.5V6.8A4.8 4.8 0 0 1 14 3Z"/></svg></div>
+              <div><strong>TikTok</strong><span id="tiktokTime">1h 38m</span></div>
+            </div>
+            <div class="platform-stat"><strong id="tiktokCount">48</strong><div class="bar"><span style="width:38%;background:#4e63ff"></span></div></div>
+          </div>
+          <div class="platform-row">
+            <div class="platform-info">
+              <div class="platform-icon instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg></div>
+              <div><strong>Instagram</strong><span id="instagramTime">1h 12m</span></div>
+            </div>
+            <div class="platform-stat"><strong id="instagramCount">43</strong><div class="bar"><span style="width:34%;background:#ec4e95"></span></div></div>
+          </div>
+          <div class="platform-row">
+            <div class="platform-info">
+              <div class="platform-icon youtube"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="5"/><path d="m10 9 5 3-5 3Z" fill="white" stroke="none"/></svg></div>
+              <div><strong>YouTube Shorts</strong><span id="youtubeTime">52m</span></div>
+            </div>
+            <div class="platform-stat"><strong id="youtubeCount">35</strong><div class="bar"><span style="width:28%;background:#f04d4d"></span></div></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel insights-panel">
+        <div class="panel-header">
+          <div><h3>Weekly insight</h3><p>Your viewing pattern</p></div>
+          <button class="more-button" aria-label="More options">•••</button>
+        </div>
+        <div class="insight-chart">
+          <div class="insight-copy">
+            <span>Peak time</span>
+            <strong>9:00 PM</strong>
+            <p>you watch 32% more</p>
+          </div>
+          <div class="radial" aria-label="32 percent">
+            <svg viewBox="0 0 120 120">
+              <circle class="track" cx="60" cy="60" r="46"/>
+              <circle class="value" cx="60" cy="60" r="46"/>
+            </svg>
+            <strong>32<span>%</span></strong>
+          </div>
+        </div>
+        <div class="insight-note">
+          <div class="bulb">!</div>
+          <p><strong>Try a wind-down</strong><br><span>Your evening usage is 18% above average.</span></p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Today’s count reset</div>
+  <script src="app.js"></script>
+</body>
+</html>
