@@ -6,6 +6,13 @@ plugins {
 android {
     namespace = "com.z9rsh.reelytics"
     compileSdk = 35
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = "17"
+    }
     defaultConfig {
         applicationId = "com.z9rsh.reelytics"
         minSdk = 26
