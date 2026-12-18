@@ -9,7 +9,13 @@
     const old = JSON.parse(localStorage.getItem(KEY) || "null");
     state = { ...empty(), ...(old || {}) };
   } catch (_) { state = empty(); }
-  // Do not display old demo/TikTok counts as real viewing history.
+  // Clear legacy simulated counters once; never present demo values as real history.
+  try {
+    if (localStorage.getItem("reelytics-clean-v2") !== "1") {
+      state = empty();
+      localStorage.setItem("reelytics-clean-v2", "1");
+    }
+  } catch (_) { state = empty(); }
   state.total = (Number(state.instagram) || 0) + (Number(state.youtube) || 0);
   state.instagram = Number(state.instagram) || 0;
   state.youtube = Number(state.youtube) || 0;
