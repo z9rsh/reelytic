@@ -12,3 +12,5 @@ android {
         versionName '1.0.1-repair'
     }
 }
+
+// Rebuild trigger: package isolated for safe side-by-side installation.
