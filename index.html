@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Reelytics – short-video usage</title>
-  <meta name="description" content="Demo dashboard that shows how many short videos you scroll through.">
+  <meta name="description" content="Track Instagram Reels and YouTube Shorts usage with Reelytics.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -16,31 +16,25 @@
       <h1 class="brand">Reelytics</h1>
       <button id="themeBtn" class="ghost" type="button" aria-label="Switch to dark mode">Dark mode</button>
     </header>
-
     <section class="hero" aria-labelledby="todayLabel">
       <p id="todayLabel" class="muted">Reels watched today</p>
       <p id="total" class="big" aria-live="polite">0</p>
-      <p id="time" class="muted">About 0 min of scrolling</p>
-
+      <p id="time" class="muted">About 0 min of recorded scrolling</p>
       <div class="actions">
-        <button id="trackBtn" class="primary" type="button" aria-pressed="false">Start tracking</button>
+        <button id="trackBtn" class="primary" type="button" aria-pressed="false" disabled>Tracking setup required</button>
         <button id="resetBtn" class="ghost" type="button">Reset today</button>
       </div>
-      <p id="status" class="status" role="status">Tracking is off</p>
+      <p id="status" class="status" role="status">Waiting for real Android tracking data</p>
     </section>
-
     <section class="platforms" aria-label="Reels by app">
       <article class="plat insta"><h2>Instagram Reels</h2><p id="c-insta" class="num">0</p><div class="bar"><span id="b-insta"></span></div></article>
-      <article class="plat tiktok"><h2>TikTok</h2><p id="c-tiktok" class="num">0</p><div class="bar"><span id="b-tiktok"></span></div></article>
       <article class="plat shorts"><h2>YouTube Shorts</h2><p id="c-shorts" class="num">0</p><div class="bar"><span id="b-shorts"></span></div></article>
     </section>
-
     <section class="strip-wrap" aria-labelledby="weekTitle">
       <h2 id="weekTitle">Last 7 days</h2>
       <div id="strip" class="strip" role="list"></div>
     </section>
-
-    <p class="note">Demo only. A regular web page can't see your scrolling in other apps, so counts here are simulated while tracking is on.</p>
+    <p class="note">The website cannot detect videos watched inside other apps. Counts will appear here only after the Reelytics Android app is connected to send real tracking data.</p>
   </main>
   <script src="app.js"></script>
 </body>
