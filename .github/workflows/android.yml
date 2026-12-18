@@ -19,14 +19,22 @@ jobs:
         with:
           gradle-version: '8.9'
       - name: Build debug APK
-        run: gradle assembleDebug
-      - name: Verify APK package and signature
+        run: gradle --no-daemon clean assembleDebug
+      - name: Verify APK contents and signature
+        shell: bash
         run: |
+          set -euo pipefail
           APK=app/build/outputs/apk/debug/app-debug.apk
           test -s "$APK"
-          apksigner verify --verbose "$APK"
-          ls -lh "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" | tee /tmp/reelytics-badging.txt
+          grep -q "package: name='com.reelytics.app.repair'" /tmp/reelytics-badging.txt
+          grep -q "launchable-activity" /tmp/reelytics-badging.txt
+          unzip -t "$APK"
+          stat -c 'APK size: %s bytes' "$APK"
+          test "$(stat -c %s "$APK")" -gt 20000
       - uses: actions/upload-artifact@v4
         with:
-          name: reelytics-repair-apk
+          name: reelytics-verified-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
