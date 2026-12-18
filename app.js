@@ -1,76 +1,134 @@
-const defaults = {
-  total: 126,
-  tiktok: 48,
-  instagram: 43,
-  youtube: 35,
-  tracking: true
-};
+(() => {
+  "use strict";
 
-const saved = JSON.parse(localStorage.getItem("reelytics-state") || "null");
-let state = saved ? { ...defaults, ...saved } : { ...defaults };
+  const STORAGE_KEY = "reelytics-state";
+  const THEME_KEY = "reelytics-theme";
+  const $ = (selector) => document.querySelector(selector);
 
-const $ = (selector) => document.querySelector(selector);
-
-function save() {
-  localStorage.setItem("reelytics-state", JSON.stringify(state));
-}
-
-function render() {
-  $("#totalCount").textContent = state.total;
-  $("#tiktokCount").textContent = state.tiktok;
-  $("#instagramCount").textContent = state.instagram;
-  $("#youtubeCount").textContent = state.youtube;
-
-  const trackButton = $("#trackButton");
-  trackButton.classList.toggle("paused", !state.tracking);
-  trackButton.querySelector("span:last-child").textContent = state.tracking ? "Tracking active" : "Tracking paused";
-
-  const bars = document.querySelectorAll(".platform-stat .bar span");
-  if (bars.length) {
-    bars[0].style.width = `${Math.round(state.tiktok / Math.max(state.total, 1) * 100)}%`;
-    bars[1].style.width = `${Math.round(state.instagram / Math.max(state.total, 1) * 100)}%`;
-    bars[2].style.width = `${Math.round(state.youtube / Math.max(state.total, 1) * 100)}%`;
-  }
-}
-
-render();
-
-$("#trackButton").addEventListener("click", () => {
-  state.tracking = !state.tracking;
-  save();
-  render();
-  showToast(state.tracking ? "Tracking enabled" : "Tracking paused");
-});
-
-$("#themeButton").addEventListener("click", () => {
-  document.body.classList.toggle("dark");
-});
-
-document.querySelectorAll(".nav-item[data-view]").forEach((button) => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".nav-item[data-view]").forEach((item) => item.classList.remove("active"));
-    button.classList.add("active");
-    const title = button.querySelector("span").textContent;
-    $("#pageTitle").textContent = title === "Overview" ? "Good morning, Jamie" : title;
+  const freshState = () => ({
+    total: 0,
+    instagram: 0,
+    tiktok: 0,
+    youtube: 0,
+    seconds: 0,
+    tracking: false,
+    days: [0, 0, 0, 0, 0, 0, 0]
   });
-});
 
-$("#periodButton").addEventListener("click", (event) => {
-  const options = ["Today", "This week", "This month"];
-  const current = event.currentTarget.childNodes[0].textContent.trim();
-  const next = options[(options.indexOf(current) + 1) % options.length];
-  event.currentTarget.childNodes[0].textContent = next + " ";
-});
+  let state;
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    state = { ...freshState(), ...(saved || {}) };
+    if (!Array.isArray(state.days) || state.days.length !== 7) state.days = freshState().days;
+  } catch (_) {
+    state = freshState();
+  }
 
-function showToast(message) {
-  const toast = $("#toast");
-  toast.textContent = message;
-  toast.classList.add("show");
-  clearTimeout(showToast.timer);
-  showToast.timer = setTimeout(() => toast.classList.remove("show"), 1800);
-}
+  let trackingTimer = null;
+  let demoPlatform = 0;
 
-const now = new Date();
-$("#dateLabel").textContent = now.toLocaleDateString("en-US", {
-  weekday: "long", month: "long", day: "numeric"
-}).toUpperCase();
+  function save() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+  }
+
+  function applyTheme(theme) {
+    const dark = theme === "dark";
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    const button = $("#themeBtn");
+    if (button) {
+      button.textContent = dark ? "Light mode" : "Dark mode";
+      button.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+      button.setAttribute("aria-pressed", String(dark));
+    }
+    try { localStorage.setItem(THEME_KEY, dark ? "dark" : "light"); } catch (_) {}
+  }
+
+  function render() {
+    const total = Number(state.total) || 0;
+    $("#total").textContent = total;
+    $("#time").textContent = "About " + Math.floor((Number(state.seconds) || 0) / 60) + " min of scrolling";
+    $("#c-insta").textContent = state.instagram || 0;
+    $("#c-tiktok").textContent = state.tiktok || 0;
+    $("#c-shorts").textContent = state.youtube || 0;
+
+    const max = Math.max(total, 1);
+    $("#b-insta").style.width = Math.min(100, (state.instagram / max) * 100) + "%";
+    $("#b-tiktok").style.width = Math.min(100, (state.tiktok / max) * 100) + "%";
+    $("#b-shorts").style.width = Math.min(100, (state.youtube / max) * 100) + "%";
+
+    const trackButton = $("#trackBtn");
+    trackButton.textContent = state.tracking ? "Pause tracking" : "Start tracking";
+    trackButton.setAttribute("aria-pressed", String(state.tracking));
+    $("#status").textContent = state.tracking
+      ? "Demo tracking is running"
+      : "Tracking is off";
+    $("#status").classList.toggle("on", !!state.tracking);
+
+    renderWeek();
+  }
+
+  function renderWeek() {
+    const strip = $("#strip");
+    strip.innerHTML = "";
+    const labels = ["M", "T", "W", "T", "F", "S", "S"];
+    const max = Math.max(1, ...state.days);
+    state.days.forEach((count, index) => {
+      const day = document.createElement("div");
+      day.className = "day" + (index === 6 ? " today" : "");
+      day.setAttribute("role", "listitem");
+      const number = document.createElement("b");
+      number.textContent = count;
+      const bar = document.createElement("div");
+      bar.className = "col";
+      bar.style.height = Math.max(3, (count / max) * 105) + "px";
+      const label = document.createElement("span");
+      label.textContent = labels[index];
+      day.append(number, bar, label);
+      strip.appendChild(day);
+    });
+  }
+
+  function simulateOneReel() {
+    if (!state.tracking) return;
+    const platform = demoPlatform++ % 3;
+    if (platform === 0) state.instagram++;
+    else if (platform === 1) state.tiktok++;
+    else state.youtube++;
+    state.total++;
+    state.seconds += 8;
+    state.days[6] = (state.days[6] || 0) + 1;
+    save();
+    render();
+  }
+
+  function setTracking(enabled) {
+    state.tracking = enabled;
+    if (trackingTimer) {
+      clearInterval(trackingTimer);
+      trackingTimer = null;
+    }
+    if (enabled) trackingTimer = setInterval(simulateOneReel, 8000);
+    save();
+    render();
+  }
+
+  $("#themeBtn").addEventListener("click", () => {
+    const current = document.documentElement.dataset.theme;
+    applyTheme(current === "dark" ? "light" : "dark");
+  });
+
+  $("#trackBtn").addEventListener("click", () => setTracking(!state.tracking));
+
+  $("#resetBtn").addEventListener("click", () => {
+    setTracking(false);
+    state = freshState();
+    save();
+    render();
+  });
+
+  let savedTheme = "light";
+  try { savedTheme = localStorage.getItem(THEME_KEY) || "light"; } catch (_) {}
+  applyTheme(savedTheme);
+  render();
+  if (state.tracking) setTracking(true);
+})();
